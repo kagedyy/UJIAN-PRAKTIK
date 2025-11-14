@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil — Aldy Arya Saputra</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Aldy Arya Saputra X-6</h1>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        ☰
+      </button>
+
+      <nav id="primary-navigation" class="nav" role="navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Home -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h2>Halo — saya <span class="accent">Aldy Arya Saputra</span></h2>
+          <p class="lead">Saya seorang pelajar / developer / desainer yang tertarik pada teknologi web dan pembuatan antarmuka yang bersih dan mudah digunakan.</p>
+          <a href="#about" class="btn">Tentang Saya</a>
+        </div>
+        <div class="hero-card">
+          <!-- placeholder image area -->
+          <div class="avatar" aria-hidden="true">Foto</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me (minimal 3 paragraf) -->
+    <section id="about" class="about container">
+      <h3>About Me</h3>
+      <p>Saya sedang belajar pengembangan web. Saya suka membuat halaman yang rapi dan mudah dinavigasi. Dalam proses belajar, saya fokus pada HTML, CSS, dan JavaScript dasar.</p>
+      <p>Saya juga tertarik pada desain antarmuka pengguna (UI) dan pengalaman pengguna (UX). Saya percaya desain sederhana dan konsisten membuat konten lebih mudah dipahami.</p>
+      <p>Di luar coding, saya suka membaca artikel teknologi, bereksperimen dengan proyek kecil, dan berkolaborasi dengan teman untuk saling belajar.</p>
+    </section>
+
+    <!-- Skills section: tampilkan daftar skill dalam bentuk list -->
+    <section id="skills" class="skills container">
+      <h3>Skills</h3>
+      <ul class="skills-list">
+        <li>JAGO MAIN EMEL</li>
+        <li>HTML &mdash; Struktur halaman</li>
+        <li>CSS (Flexbox & Grid) &mdash; Tata letak responsif</li>
+        <li>JavaScript dasar &mdash; Interaksi dan DOM</li>
+        <li>Version control (Git) &mdash; Dasar penggunaan</li>
+        <li>Desain sederhana &mdash; Konsistensi warna & tipografi</li>
+      </ul>
+    </section>
+
+    <!-- Contact / Footer note -->
+    <section id="contact" class="contact container">
+      <h3>Contact</h3>
+      <p>Kontak singkat: <a href="mailto:email@domain.com">kagedyy@gmail.com</a> - KIRIM SAYA PESAN JIKA ADA MASALAH.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Aldy Arya.S. Semua hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="script.js">document.addEventListener('DOMContentLoaded', function() {
+  // tampilkan tahun di footer
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const navList = document.querySelector('.nav-list');
+
+  if (toggle && navList) {
+    toggle.addEventListener('click', function() {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isExpanded));
+      navList.classList.toggle('show');
+    });
+  }
+
+  // smooth scroll for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href').slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        // close mobile menu if open
+        if (navList && navList.classList.contains('show')) navList.classList.remove('show');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});</script>
+  
+</body>
+</html>
